@@ -3,21 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday ❤️</title>
+<title>HBD Love ❤️</title>
 
-<link rel="stylesheet" href="default.css">
+<link rel="stylesheet" href="./file/default.css">
 
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-
-<script src="jscex.min.js"></script>
-<script src="jscex-parser.js"></script>
-<script src="jscex-jit.js"></script>
-<script src="jscex-builderbase.min.js"></script>
-<script src="jscex-async.min.js"></script>
-<script src="jscex-async-powerpack.min.js"></script>
-
-<script src="functions.js"></script>
-<script src="love.js"></script>
+<script src="./file/jquery.min.js"></script>
+<script src="./file/jscex.min.js"></script>
+<script src="./file/jscex-parser.js"></script>
+<script src="./file/jscex-jit.js"></script>
+<script src="./file/jscex-builderbase.min.js"></script>
+<script src="./file/jscex-async.min.js"></script>
+<script src="./file/jscex-async-powerpack.min.js"></script>
+<script src="./file/functions.js"></script>
+<script src="./file/love.js"></script>
 
 <style>
 
@@ -42,25 +40,29 @@ body{
 }
 
 #text{
-    position:absolute;
-    top:80px;
+    width:400px;
+    height:425px;
     left:60px;
-    color:#ff4d6d;
-    z-index:10;
+    top:80px;
+    position:absolute;
+}
+
+#code{
+    display:none;
+    font-size:24px;
+    color:#ff3366;
 }
 
 .say{
-    font-size:28px;
-    line-height:50px;
+    line-height:45px;
 }
 
 #clock-box{
     position:absolute;
-    bottom:40px;
-    left:50%;
-    transform:translateX(-50%);
-    color:#ff004f;
+    left:60px;
+    top:500px;
     font-size:28px;
+    color:#ff004f;
     font-weight:bold;
 }
 
@@ -69,27 +71,42 @@ canvas{
 }
 
 </style>
+
+<script>
+
+function playAudio(){
+    var audio = document.getElementById("myAudio");
+    audio.play();
+}
+
+</script>
+
 </head>
 
 <body>
+
+<div id="main">
+
+<div id="error">
+Please use Chrome or Firefox browser ❤️
+</div>
 
 <audio id="myAudio" loop>
     <source src="aud.mp3" type="audio/mp3">
 </audio>
 
-<div id="main">
-
 <div id="wrap">
 
 <div id="text">
+
 <div id="code">
 
 <span class="say">My Dear Vivi 💞</span><br>
 <span class="say">Happy Birthday 🎂</span><br>
-<span class="say">May God bless you 🍀</span><br>
-<span class="say">And give you happiness 💕</span><br>
-<span class="say">I will always be with you ❤️</span><br>
-<span class="say">Hope you have a beautiful day 😘</span><br>
+<span class="say">May GOD bless you 🍀</span><br>
+<span class="say">And give you many happiness 💕</span><br>
+<span class="say">And I will always be with you ❤️</span><br>
+<span class="say">Hope you have a great day today 😘</span><br>
 
 </div>
 </div>
@@ -105,16 +122,12 @@ canvas{
 
 <script>
 
-function playAudio() {
-    document.getElementById("myAudio").play();
-}
-
 /* TIMER */
 
 function updateClock() {
 
-    // CHANGE DATE HERE
-    const startDate = new Date("2023-01-01T00:00:00");
+    // DATE : 13 MAY 2009
+    const startDate = new Date("2009-05-13T00:00:00");
 
     const now = new Date();
 
@@ -140,13 +153,14 @@ setInterval(updateClock, 1000);
 updateClock();
 
 
-/* TREE ANIMATION */
+/* TREE */
 
 (function () {
 
     var canvas = $('#canvas');
 
     if (!canvas[0].getContext) {
+        $("#error").show();
         return false;
     }
 
@@ -207,13 +221,12 @@ updateClock();
 
     var hold = 1;
 
-    canvas.click(function (e) {
+    canvas.click(function(e) {
 
         playAudio();
 
         var offset = canvas.offset(),
-            x,
-            y;
+            x, y;
 
         x = e.pageX - offset.left;
         y = e.pageY - offset.top;
@@ -227,11 +240,10 @@ updateClock();
             canvas.removeClass('hand');
         }
 
-    }).mousemove(function (e) {
+    }).mousemove(function(e) {
 
         var offset = canvas.offset(),
-            x,
-            y;
+            x, y;
 
         x = e.pageX - offset.left;
         y = e.pageY - offset.top;
@@ -239,6 +251,7 @@ updateClock();
         canvas.toggleClass('hand', seed.hover(x, y));
 
     });
+
 
     var seedAnimate = eval(Jscex.compile("async", function () {
 
@@ -266,6 +279,7 @@ updateClock();
 
     }));
 
+
     var growAnimate = eval(Jscex.compile("async", function () {
 
         do {
@@ -277,6 +291,7 @@ updateClock();
         } while (tree.canGrow());
 
     }));
+
 
     var flowAnimate = eval(Jscex.compile("async", function () {
 
@@ -290,6 +305,43 @@ updateClock();
 
     }));
 
+
+    var moveAnimate = eval(Jscex.compile("async", function () {
+
+        tree.snapshot("p1", 240, 0, 610, 680);
+
+        while (tree.move("p1", 500, 0)) {
+
+            foot.draw();
+
+            $await(Jscex.Async.sleep(10));
+        }
+
+        foot.draw();
+
+        tree.snapshot("p2", 500, 0, 610, 680);
+
+        canvas.parent().css(
+            "background",
+            "url(" + tree.toDataURL('image/png') + ")"
+        );
+
+        canvas.css("background", "#ffe");
+
+        $await(Jscex.Async.sleep(300));
+
+        canvas.css("background", "none");
+
+    }));
+
+
+    var textAnimate = eval(Jscex.compile("async", function () {
+
+        $("#code").show().typewriter();
+
+    }));
+
+
     var runAsync = eval(Jscex.compile("async", function () {
 
         $await(seedAnimate());
@@ -298,7 +350,12 @@ updateClock();
 
         $await(flowAnimate());
 
+        $await(moveAnimate());
+
+        textAnimate().start();
+
     }));
+
 
     runAsync().start();
 
